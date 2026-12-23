@@ -1,0 +1,14 @@
+pandas
+requests
+transformers
+torch
+sentence-transformers
+bertopic
+hdbscan
+umap-learn
+spacy
+chromadb
+streamlit
+plotly
+python-dotenv
+scikit-learn
