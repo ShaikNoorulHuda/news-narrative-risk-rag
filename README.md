@@ -4,14 +4,18 @@ NarrativeIQ monitors real-world media coverage of a company, quantifies narrativ
 
 ## Architecture
 
-```
-┌──────────────┐   ┌────────────────────┐   ┌──────────────────────┐   ┌───────────────┐   ┌────────────────┐
-│    INGEST    │   │    NLP PIPELINE    │   │     INTELLIGENCE     │   │    RAG Q&A    │   │   DASHBOARD    │
-│              │──▶│                    │──▶│      EXTRACTION      │──▶│               │──▶│                │
-│ GDELT API v2 │   │ FinBERT sentiment  │   │ Narrative Risk Score │   │ ChromaDB      │   │ Streamlit      │
-│ SQLite cache │   │ BERTopic clusters  │   │ Influencer ranking   │   │ MiniLM embeds │   │ Plotly charts  │
-│              │   │ spaCy NER          │   │ Entity intelligence  │   │ Ollama (local)│   │ Live Q&A       │
-└──────────────┘   └────────────────────┘   └──────────────────────┘   └───────────────┘   └────────────────┘
+```mermaid
+flowchart LR
+    G["GDELT news API<br/>250 articles"] --> C[("SQLite cache")]
+    C --> N["NLP pipeline<br/>FinBERT · BERTopic · spaCy NER"]
+    N --> I["Intelligence<br/>risk score · influencers · entities"]
+    N --> V[("ChromaDB<br/>MiniLM embeddings")]
+    Q["Analyst question"] --> R["RAG retriever"]
+    V --> R
+    R --> L["Local LLM via Ollama<br/>cited answer"]
+    I --> D["Streamlit + Plotly dashboard"]
+    L --> D
+    style R fill:#0b5d63,color:#fff,stroke:#08454a
 ```
 
 ## Tech Stack
@@ -31,7 +35,7 @@ NarrativeIQ monitors real-world media coverage of a company, quantifies narrativ
 ## Quick Start
 
 ```bash
-git clone <repo-url> && cd narrativeiq
+git clone https://github.com/ShaikNoorulHuda/news-narrative-risk-rag.git && cd news-narrative-risk-rag
 pip install -r requirements.txt
 python -m spacy download en_core_web_sm
 
